@@ -58,11 +58,34 @@ namespace MultithreadedStudentTaskManager
             Console.WriteLine();
         }
 
-        
+        // Method 2: Calculate average mark
+        static void CalculateAverage()
+        {
+            Console.WriteLine("Calculating Average Thread Started...");
+            Console.WriteLine("Thread ID: " + Thread.CurrentThread.ManagedThreadId);
+            Console.WriteLine();
 
-        
+            double total = 0;
 
-         
+            foreach (Student student in students)
+            {
+                total += student.Marks;
+                Thread.Sleep(300);
+            }
+
+            double average = total / students.Count;
+
+            Console.WriteLine("Average Mark: " + average.ToString("F2"));
+            Console.WriteLine();
+            Console.WriteLine("Calculating Average Thread Completed...");
+            Console.WriteLine();
+        }
+
+
+
+
+
+
     }
 }
  
