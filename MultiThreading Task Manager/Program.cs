@@ -81,6 +81,24 @@ namespace MultithreadedStudentTaskManager
             Console.WriteLine();
         }
 
+        // Method 3: Generate report
+        static void GenerateReport()
+        {
+            Console.WriteLine("Report Thread Started...");
+            Console.WriteLine("Thread ID: " + Thread.CurrentThread.ManagedThreadId);
+            Console.WriteLine();
+
+            Thread.Sleep(1000);
+
+            Console.WriteLine("========== STUDENT REPORT ==========");
+            Console.WriteLine("Number of Students: " + students.Count);
+            Console.WriteLine("Report Generation Complete.");
+            Console.WriteLine("====================================");
+            Console.WriteLine();
+
+            Console.WriteLine("Report Thread Completed...");
+        }
+
 
 
 
