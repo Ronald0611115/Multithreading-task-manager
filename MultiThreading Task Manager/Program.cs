@@ -99,6 +99,36 @@ namespace MultithreadedStudentTaskManager
             Console.WriteLine("Report Thread Completed...");
         }
 
+        static void Main(string[] args)
+        {
+            Console.WriteLine("==============================================");
+            Console.WriteLine("   MULTITHREADED STUDENT TASK MANAGER");
+            Console.WriteLine("==============================================");
+            Console.WriteLine();
+
+            // Create three threads
+            Thread studentInfoThread = new Thread(DisplayStudentInformation);
+            Thread averageThread = new Thread(CalculateAverage);
+            Thread reportThread = new Thread(GenerateReport);
+
+            // Start the threads
+            studentInfoThread.Start();
+            averageThread.Start();
+            reportThread.Start();
+
+            // Wait for all threads to finish
+            studentInfoThread.Join();
+            averageThread.Join();
+            reportThread.Join();
+
+            Console.WriteLine();
+            Console.WriteLine("==============================================");
+            Console.WriteLine("All student management tasks completed.");
+            Console.WriteLine("Main Thread Completed.");
+            Console.WriteLine("==============================================");
+
+            Console.ReadKey();
+        }
 
 
 
